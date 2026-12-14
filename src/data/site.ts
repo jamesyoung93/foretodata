@@ -1,7 +1,13 @@
+export const areas = {
+  industry: 'Industrial and operational intelligence',
+  science: 'Scientific discovery',
+  ai: 'Applied artificial intelligence',
+} as const;
+
 export type CaseStudy = {
   slug: string;
   recordType: 'Case study' | 'Practice record';
-  domain: 'Decision systems' | 'Interactive AI' | 'Scientific machine learning';
+  domain: (typeof areas)[keyof typeof areas];
   title: string;
   question: string;
   summary: string;
@@ -11,45 +17,41 @@ export type CaseStudy = {
   outcome: string;
   role: string;
   evidence?: { label: string; href: string };
-  featured: boolean;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'operational-decision-systems',
     recordType: 'Case study',
-    domain: 'Decision systems',
-    title: 'Optimizing resources under real-world constraints',
-    question: 'How should limited resources be allocated when outcomes depend on many interacting factors and the final plan must obey real constraints?',
-    summary: 'A reusable decision system for representing what drives an outcome, simulating possible allocations, choosing the best feasible plan, and learning from what happens next.',
-    context: 'Teams often need to decide where limited time, money, or capacity will have the greatest effect. The challenge is that outcomes depend on interacting factors, only some can be changed, past allocation may not reveal true opportunity, and every recommendation must fit real policy and capacity limits.',
+    domain: areas.industry,
+    title: 'TreeMMM: where should the next dollar go?',
+    question: 'If the total budget stays fixed, what could change by moving spending between marketing channels?',
+    summary: 'I built TreeMMM to compare budget allocations. Its public benchmark uses synthetic data to explore how returns change with spending and how channels interact.',
+    context: 'A channel with strong sales might already be close to the point where extra spending has little effect. Moving money away from it could still hurt another channel that depends on it. TreeMMM models these relationships so a planner can compare alternatives.',
     difficulty: [
-      'Predicting an outcome does not automatically show which action will improve it.',
-      'The effect of one action can change across people, conditions, and combinations of actions.',
-      'Simulated options become unreliable when they stray too far from situations represented in the data.',
-      'The recommended allocation must be feasible, explainable, and measurable after it is put into practice.',
+      'Historical spending reflects past choices. A correlation between spending and sales can have several explanations.',
+      'The return on one channel can depend on spending in another.',
+      'A model has little evidence for spending levels far outside the historical range.',
     ],
     approach: [
-      'Represented the desired outcome, what the team could change, what it needed to account for, and the constraints on any plan.',
-      'Estimated how outcomes responded to different actions, using temporal validation and diagnostics for interactions, data support, and stability.',
-      'Simulated realistic scenarios before resources were committed and kept proposed changes within the range supported by the data.',
-      'Optimized the allocation under real constraints, then paired the plan with a way to measure results and improve the next decision.',
+      'Modeled how predicted sales change with spending on each channel and checked predictions against later periods.',
+      'Compared scenarios within the range of the data and examined interactions between channels.',
+      'Held the total budget fixed and set lower and upper spending limits for each channel in the benchmark.',
     ],
-    outcome: 'The result is a reviewable action plan rather than a passive prediction. TreeMMM publicly demonstrates the pattern through nonlinear response modeling, interaction discovery, scenario curves, and bounded budget reallocation on customer-level panel data, with a feature-parity R companion.',
-    role: 'I designed and built the end-to-end decision and optimization workflow, including modeling, interpretation, simulation, allocation, and measurement, drawing on applied work in targeting, forecasting, causal measurement, and resource optimization.',
+    outcome: 'TreeMMM shows how predicted returns change across spending levels. A planner can compare a new allocation with the current budget, check the limits on each channel, and see which assumptions drive the difference. The estimated gain still needs to be measured in practice.',
+    role: 'I built the modeling, simulation, and optimization tools in Python and a companion implementation in R.',
     evidence: {
-      label: 'TreeMMM — open-source Python package and benchmark',
+      label: 'TreeMMM on GitHub',
       href: 'https://github.com/jamesyoung93/treemmm',
     },
-    featured: true,
   },
   {
     slug: 'governed-interactive-analytics',
     recordType: 'Case study',
-    domain: 'Interactive AI',
-    title: 'Conversational analytics with answers you can verify',
-    question: 'How can people ask questions in everyday language and still trust where every number and conclusion came from?',
-    summary: 'A governed analytics workbench where an LLM interprets the question, tested analytical engines produce the answer, and every result includes its evidence.',
+    domain: areas.ai,
+    title: 'Insight Harness: checking the answers AI gives',
+    question: 'When an AI assistant reports a change in a metric, how can you check the calculation?',
+    summary: 'Insight Harness translates a question into a reproducible analysis. Each answer links back to the data, definitions, and code behind the result.',
     context: 'Conversational interfaces make complex data easier to explore, but a fluent answer can still use the wrong definition, overstate what the evidence supports, or produce a calculation that cannot be repeated. The goal was to make analytics easier to use without making the language model the source of truth.',
     difficulty: [
       'Every question must connect to approved measures, dimensions, data versions, and comparison rules.',
@@ -66,15 +68,14 @@ export const caseStudies: CaseStudy[] = [
     outcome: 'Insight Harness lets people explore data conversationally, drill into results, monitor changes, and download evidence-backed outputs. It also refuses unsupported requests and supports registered causal designs, so convenience does not come at the expense of control.',
     role: 'I designed and implemented the full governed AI system: the product architecture, shared metric definitions, deterministic analysis engines, evidence contract, evaluation harness, and interactive workbench.',
     evidence: {
-      label: 'Insight Harness — open-source decision-intelligence workbench',
+      label: 'Insight Harness on GitHub',
       href: 'https://github.com/jamesyoung93/insight_harness',
     },
-    featured: true,
   },
   {
     slug: 'private-local-intelligence',
     recordType: 'Case study',
-    domain: 'Interactive AI',
+    domain: areas.ai,
     title: 'Private AI for sensitive, long documents',
     question: 'How can people analyze sensitive, very long documents without sending the material to a cloud service?',
     summary: 'An offline desktop assistant that keeps documents and model inference on the user’s device while breaking long material into a structured, reviewable analysis.',
@@ -93,13 +94,12 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome: 'The application provides private chat and long-document analysis without API keys or cloud processing, packaged as a desktop product that people can use without managing the underlying model infrastructure.',
     role: 'I conceived and built the complete private AI product, including the desktop interface, local model integration, long-document workflow, hardware-aware execution, packaging, and privacy boundaries.',
-    featured: true,
   },
   {
     slug: 'adaptive-analytics-platform',
     recordType: 'Case study',
-    domain: 'Interactive AI',
-    title: 'Analytics that adapt to each organization’s data',
+    domain: areas.ai,
+    title: 'AI2Analytics: adapting a workflow to unfamiliar data',
     question: 'How can a proven analytical and optimization method work across teams, brands, regions, and data structures without being rebuilt by hand each time?',
     summary: 'A framework that keeps the validated analysis stable while using an LLM to understand each new data environment and create the adapters needed to run it.',
     context: 'Organizations often repeat the same decision process across different data environments. The analytical method still applies, but table names, fields, reference files, and operating assumptions change, turning a reusable approach back into one-off implementation work.',
@@ -118,18 +118,17 @@ export const caseStudies: CaseStudy[] = [
     outcome: 'AI2Analytics turns one-off analytical notebooks into adaptable decision systems that can discover and prepare unfamiliar data, run a validated method, compare scenarios, optimize under constraints, and retain what the organization learned.',
     role: 'I designed and implemented the framework, including data discovery, conversational configuration, code generation, reusable analytical templates, decision memory, scenario scoring, and constrained optimization.',
     evidence: {
-      label: 'AI2Analytics — open-source adaptive analytics framework',
+      label: 'AI2Analytics on GitHub',
       href: 'https://github.com/jamesyoung93/AI2Analytics',
     },
-    featured: true,
   },
   {
     slug: 'oxic-nitrogen-fixation',
     recordType: 'Case study',
-    domain: 'Scientific machine learning',
-    title: 'Choosing which genes to test for oxygen-tolerant nitrogen fixation',
+    domain: areas.science,
+    title: 'The search for genes involved in oxygen-tolerant nitrogen fixation',
     question: 'Which undercharacterized genes should researchers test next to understand how some cyanobacteria fix nitrogen in the presence of oxygen?',
-    summary: 'A decision system using scientific machine learning to combine biological evidence and rank gene candidates for scarce experimental time and resources.',
+    summary: 'My research combines several kinds of biological evidence to identify genes worth studying in nitrogen-fixing cyanobacteria.',
     context: 'Nitrogenase is sensitive to oxygen, yet some cyanobacteria coordinate oxygen-producing photosynthesis with nitrogen fixation. Researchers must choose a small set of genes to test from a much larger search space where many functions remain uncertain and few positive examples are established.',
     difficulty: [
       'Only a small number of confirmed examples are available to guide a genome-wide search.',
@@ -148,15 +147,14 @@ export const caseStudies: CaseStudy[] = [
       label: 'Scientific Reports 16, 11412 (2026)',
       href: 'https://doi.org/10.1038/s41598-026-41873-w',
     },
-    featured: true,
   },
   {
     slug: 'rubisco-active-learning',
     recordType: 'Case study',
-    domain: 'Scientific machine learning',
-    title: 'Choosing which protein variants to test next',
+    domain: areas.science,
+    title: 'Active learning for Rubisco variants',
     question: 'How can researchers choose a small, informative set of Rubisco variants from a protein sequence space too large to test exhaustively?',
-    summary: 'A decision system using scientific machine learning to balance promising protein candidates with experiments that will reduce uncertainty.',
+    summary: 'I studied how protein language models and active learning can help researchers choose among more protein variants than a lab can test.',
     context: 'Protein engineering offers far more possible sequences than a laboratory can test. Measurements are expensive, biological constraints matter, and the best next experiment may be the one that teaches the most rather than the one with the highest predicted performance.',
     difficulty: [
       'The possible sequence space is too large for exhaustive laboratory screening.',
@@ -175,49 +173,6 @@ export const caseStudies: CaseStudy[] = [
       label: 'AI Chemistry 1(2), 7 (2026)',
       href: 'https://doi.org/10.3390/aichem1020007',
     },
-    featured: true,
-  },
-];
-
-export const capabilityLanes = [
-  {
-    index: '01',
-    title: 'Decision systems',
-    promise: 'Choose the best feasible action, not just the most likely outcome.',
-    text: 'Represent what shapes an outcome, simulate realistic options, and decide what to do under real constraints. The technical foundation can include response modeling, causal inference, forecasting, and constrained optimization.',
-    extension: 'From a one-time prediction to a system that plans, measures, and improves.',
-  },
-  {
-    index: '02',
-    title: 'Interactive AI',
-    promise: 'Make AI useful without giving up privacy, control, or trust.',
-    text: 'Use local LLMs, governed conversational analytics, and adaptable pipelines to make complex work easier while keeping calculations, evidence, and sensitive data under control.',
-    extension: 'From a standalone assistant to a private, verifiable decision workflow.',
-  },
-  {
-    index: '03',
-    title: 'Scientific machine learning',
-    promise: 'Use limited experiments where they can teach the most.',
-    text: 'Combine biological evidence to rank candidates, balance performance with uncertainty, and choose what to test next. The methods include protein language models, multi-omics, comparative genomics, and active learning.',
-    extension: 'From a ranked prediction to a continuous experiment-and-learning loop.',
-  },
-];
-
-export const organizationNeeds = [
-  {
-    audience: 'Startups',
-    title: 'Solve one valuable decision now and build from it.',
-    text: 'Represent an urgent decision, simulate the options, and deliver a usable first system that can expand across new data, models, users, and products as the company learns.',
-  },
-  {
-    audience: 'Enterprises',
-    title: 'Connect AI to decisions people actually make.',
-    text: 'Bring governed data, permissioned tools, real constraints, evidence, and feedback into one decision workflow so AI can scale across teams without becoming a collection of disconnected pilots.',
-  },
-  {
-    audience: 'Research institutes',
-    title: 'Make every experiment improve the next choice.',
-    text: 'Combine evidence, candidate search, interactive reasoning, and experiment selection so limited laboratory resources are directed toward informative tests and each result improves the next scientific decision.',
   },
 ];
 
@@ -328,29 +283,6 @@ export const publicationPrograms: { id: string; title: string; description: stri
   },
 ];
 
-export const approachPrinciples = [
-  {
-    index: '01',
-    title: 'Represent',
-    text: 'Name the outcome, what can be changed, what must be accounted for, the constraints, and what remains uncertain.',
-  },
-  {
-    index: '02',
-    title: 'Simulate',
-    text: 'Test realistic options and show how each one may change the outcome, with assumptions and limits kept visible.',
-  },
-  {
-    index: '03',
-    title: 'Decide',
-    text: 'Choose the best feasible experiment, intervention, or allocation under the constraints people actually face.',
-  },
-  {
-    index: '04',
-    title: 'Learn',
-    text: 'Measure what happened, update the representation of the system, and make the next decision better than the last.',
-  },
-];
-
 export type Insight = {
   title: string;
   description: string;
@@ -361,16 +293,28 @@ export type Insight = {
   action?: string;
 };
 
+export const downtimeNote = {
+  title: 'When Does Manufacturing Downtime Actually Cost Money?',
+  description: 'Two changeovers run 45 minutes late. Only one adds overtime. Try changing the schedule to see what a faster changeover would save.',
+  published: 'December 2026',
+  href: 'writing/manufacturing-downtime/',
+  external: false,
+  action: 'Read the essay and try the example',
+};
+
+export const privateNetworkNote = {
+  title: 'The Private Intelligence Network',
+  description: 'A proposed architecture for connecting private data, analytical tools, and AI. Follow a question from the original records to a decision someone can review.',
+  published: 'August 2026',
+  href: 'field-notes/private-intelligence-network/',
+  external: false,
+  newTab: true,
+  action: 'Explore the interactive field note',
+};
+
 export const featuredInsights: Insight[] = [
-  {
-    title: 'The Private Intelligence Network',
-    description: 'An interactive field note on turning governed evidence into consequential decisions, carrying those decisions into action, and learning from what happens next.',
-    published: 'August 2026',
-    href: 'field-notes/private-intelligence-network/',
-    external: false,
-    newTab: true,
-    action: 'Explore the interactive field note',
-  },
+  downtimeNote,
+  privateNetworkNote,
   {
     title: 'Fluent and Wrong Can Look Exactly Like Fluent and Right',
     description: 'Why conversational AI should interpret questions while governed analytical engines calculate the answers and show the evidence behind every result.',
@@ -393,9 +337,9 @@ export const featuredInsights: Insight[] = [
 
 export const profile = {
   name: 'James Young',
-  descriptor: 'Decision systems for complex domains',
-  headline: 'I build decision systems for complex domains.',
-  summary: 'I represent the variables, constraints, and uncertainty that shape an outcome; separate what can be controlled from what cannot; simulate possible actions; and decide on the best feasible next step. Each result improves the next decision.',
+  descriptor: 'Machine learning for science and industry',
+  headline: 'Building intelligent systems for science and industry.',
+  summary: 'I’m James Young, a scientist and applied machine-learning leader. I build software that helps people decide where to invest resources, which problems deserve attention, and how to tell whether a change worked.',
   linkedin: 'https://www.linkedin.com/in/jamesyoungsd/',
   scholar: 'https://scholar.google.com/citations?user=EyrW6pEAAAAJ&hl=en',
   substack: 'https://foretodata.substack.com/',

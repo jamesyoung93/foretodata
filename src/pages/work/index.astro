@@ -1,20 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CaseStudyCard from '../../components/CaseStudyCard.astro';
-import { caseStudies } from '../../data/site';
+import { sitePath } from '../../utils/paths';
+import { caseStudies, downtimeNote, privateNetworkNote } from '../../data/site';
 ---
 
 <Base
   title="Selected Work | James Young"
-  description="Decision systems by James Young that make complex choices across operations, interactive AI, and scientific machine learning clearer and more actionable."
+  description="James Young’s software and research in resource allocation, computational biology, and applied AI."
 >
   <header class="page-hero">
     <div class="shell">
       <span class="page-path">ForetoData / work</span>
-      <h1>Decision systems for complex domains, in practice.</h1>
-      <div class="page-intro">
-        <span class="section-kicker">Represent → Simulate → Decide → Learn</span>
-        <p>The applications span decision systems, interactive AI, and scientific machine learning. Each uses the same approach: represent what shapes the outcome, simulate possible actions, decide on the best feasible option, and learn from the result.</p>
+      <h1>Selected work</h1>
+      <p class="lede">I build software to explore questions about budgets, biological discovery, and the reliability of AI. These case studies cover what I built, how I tested it, and what remains uncertain.</p>
+      <div class="text-links">
+        <a class="text-link" href={sitePath(downtimeNote.href)}>Manufacturing downtime example <span aria-hidden="true">→</span></a>
+        <a class="text-link" href={sitePath(privateNetworkNote.href)}>{privateNetworkNote.title} <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </header>

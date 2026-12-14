@@ -1,0 +1,238 @@
+---
+import Base from '../../layouts/Base.astro';
+import { downtimeNote } from '../../data/site';
+import { sitePath } from '../../utils/paths';
+import { compareFinish, maxMinutes, shifts } from '../../utils/downtime';
+
+const { title } = downtimeNote;
+const initialDelay = 45;
+const controls = [
+  { label: 'Delay on both days', value: initialDelay },
+  ...shifts.map(({ day, slack }) => ({ label: `${day} slack`, value: slack })),
+];
+---
+
+<Base
+  title={`${title} | James Young`}
+  description="Two identical delays on a packaging line lead to different overtime bills. Change the production schedule to see what a faster changeover would save."
+>
+  <article class="shell downtime">
+    <header>
+      <div class="page-path">
+        <a href={sitePath('writing')}>Insights</a> / <time datetime="2026-12">{downtimeNote.published}</time>
+      </div>
+      <h1>{title}</h1>
+      <p class="lede">On Monday, a packaging line takes 45 minutes longer than planned to switch bottle sizes. On Friday, it happens again. The crew leaves on time Monday and stays half an hour late Friday.</p>
+    </header>
+
+    <div class="copy">
+      <p>Both delays look identical in the downtime log. If I had one chance to speed up a changeover, I’d want the production schedule beside that log.</p>
+      <p>In this example, the shift ends at 4 pm. Monday’s last order was due to come off the line at 3 pm. Friday’s was scheduled for 3:45 pm. That gap between planned completion and the end of the shift is the <strong>slack</strong> available to absorb a delay.</p>
+    </div>
+
+    <section id="example" aria-labelledby="example-title">
+      <span class="figure-label">Interactive example / Synthetic data</span>
+      <h2 id="example-title">Which delay adds overtime?</h2>
+      <p>Each extra minute pushes the last order back one minute. Six people stay until it’s finished, each earning $42 per overtime hour. Regular shift pay stays fixed. Try increasing Friday’s slack until the overtime disappears.</p>
+      <div class="comparison">
+        <fieldset disabled>
+          <legend class="sr-only">Change the schedule in minutes</legend>
+          {controls.map(({ label, value }, i) => (
+            <div class="control">
+              <label for={`minutes-${i}`}>{label}<span aria-hidden="true">{value} min</span></label>
+              <input type="range" id={`minutes-${i}`} min="0" max={maxMinutes} step="5" value={value} aria-valuetext={`${value} minutes`} />
+            </div>
+          ))}
+          <button type="button">Reset example</button>
+        </fieldset>
+        <div>
+          <div class="legend">
+            <span><i class="absorbed"></i>Within shift</span>
+            <span><i class="overtime"></i>Overtime</span>
+          </div>
+          <div class="axis" aria-hidden="true"><span>2:30 pm</span><strong>4 pm shift end</strong><span>5:30 pm</span></div>
+          <div aria-live="polite" aria-atomic="true">
+            {shifts.map(({ day, slack }) => {
+              const shift = compareFinish(initialDelay, slack);
+              return (
+                <div class="shift">
+                  <div class="totals">
+                    <h3>{day}</h3>
+                    <span class="minutes">{shift.overtimeLabel}</span>
+                    <strong class="pay">{shift.cost}</strong>
+                  </div>
+                  <div class="timeline" aria-hidden="true">
+                    <div class="absorbed" style={{ marginLeft: shift.start, width: shift.absorbed }}></div>
+                    <div class="overtime" style={{ width: shift.overtime }}></div>
+                  </div>
+                  <p class="timing">{shift.timing}</p>
+                  <p>Trimming up to 15 minutes saves <strong class="saved">{shift.saved}</strong> in overtime.</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+      <p class="caption">Each bar runs from the planned finish to the delayed finish. Every minute past 4 pm adds $4.20 in crew pay (6 × $42 ÷ 60), assuming the crew can work overtime and gets paid by the minute.</p>
+    </section>
+
+    <div class="copy">
+      <p>With the original schedule, the first 15 minutes I could shave off Friday’s delay would save $63. The next 15 would save another $63. The last 15 would get the order done early without changing payroll. All three improvements would earn the same credit on a downtime report.</p>
+      <h2>What else could the line have made?</h2>
+      <p>It’s tempting to put a zero next to Monday. But suppose the scheduler had a small rush order ready to fill that spare hour. Now I’d ask whether another line could take it, whether it could ship tomorrow, and whether the customer would wait.</p>
+      <p>If the customer cancels, the plant loses the sale but avoids some costs, like the bottles it would have used. I’d subtract those costs from the lost revenue. If overtime rescues the order, I’d count the extra expense of recovery. Counting the lost margin too would treat an order that shipped as a lost sale.</p>
+      <h2>What would have happened anyway?</h2>
+      <p>Suppose a late delivery of cartons meant the earliest possible finish on Friday was 4:30 pm, even with a perfect changeover. The crew still earned $126 in overtime. Fixing the bottle changeover alone would have saved none of it.</p>
+      <p>That’s why I’d start with the schedule as it stood before the delay. I’d trace the last order through packing and shipping, then ask what would happen if the changeover finished 15 minutes earlier. Which clock moves with it? A timecard, a truck departure, a promised delivery? That’s where I’d look for the value of those minutes.</p>
+      <div class="text-links">
+        <a class="text-link" href={sitePath('writing')}><span aria-hidden="true">←</span> All insights</a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<script>
+  import { compareFinish } from '../../utils/downtime';
+
+  const example = document.querySelector<HTMLElement>('#example')!;
+  const controls = example.querySelectorAll('input');
+  const shifts = example.querySelectorAll<HTMLElement>('.shift');
+
+  function update() {
+    controls.forEach((input) => {
+      input.labels![0].querySelector('span')!.textContent = `${input.value} min`;
+      input.setAttribute('aria-valuetext', `${input.value} minutes`);
+    });
+    shifts.forEach((row, i) => {
+      const shift = compareFinish(controls[0].valueAsNumber, controls[i + 1].valueAsNumber);
+      row.querySelector('.minutes')!.textContent = shift.overtimeLabel;
+      row.querySelector('.pay')!.textContent = shift.cost;
+      row.querySelector('.timing')!.textContent = shift.timing;
+      row.querySelector('.saved')!.textContent = shift.saved;
+      const absorbed = row.querySelector<HTMLElement>('.absorbed')!;
+      absorbed.style.marginLeft = shift.start;
+      absorbed.style.width = shift.absorbed;
+      row.querySelector<HTMLElement>('.overtime')!.style.width = shift.overtime;
+    });
+  }
+
+  example.addEventListener('input', update);
+  example.querySelector('button')!.addEventListener('click', () => {
+    controls.forEach((input) => { input.value = input.defaultValue; });
+    update();
+  });
+  example.querySelector('fieldset')!.disabled = false;
+  update();
+</script>
+
+<style>
+  .downtime {
+    max-width: 1020px;
+    padding-block: clamp(2.75rem, 6vw, 5.5rem);
+  }
+  header, .copy {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  h1, h2 {
+    font-family: var(--serif);
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  h1 {
+    margin: 1rem 0 1.4rem;
+    font-size: clamp(2.15rem, 5.2vw, 4.15rem);
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    margin: 2.5rem 0 1rem;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+  }
+  .lede {
+    margin-bottom: 1.6rem;
+    color: #33413c;
+    font: 1.4rem/1.5 var(--serif);
+  }
+  .copy p {
+    margin-bottom: 1.1rem;
+    font-size: 1.06rem;
+    line-height: 1.75;
+  }
+  #example {
+    margin-block: clamp(2rem, 5vw, 3.5rem);
+    padding: clamp(1rem, 4vw, 2.5rem);
+    border: 1px solid var(--rule-dark);
+    border-top: 3px solid var(--accent-dark);
+    background: #f9f8f3;
+    font-variant-numeric: tabular-nums;
+  }
+  #example h2 { margin-top: 0.6rem; }
+  #example > p { max-width: 76ch; }
+  .comparison {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    margin-block: 1.5rem;
+    border-block: 1px solid var(--rule);
+    padding-block: 1.5rem;
+    font-size: 0.9rem;
+  }
+  fieldset { min-width: 0; }
+  .control { margin-bottom: 1rem; }
+  label, .legend, .axis, .totals {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  label { font-weight: 600; }
+  label span, .pay, .saved { color: var(--accent-dark); }
+  input {
+    display: block;
+    width: 100%;
+    height: 2rem;
+    cursor: pointer;
+    accent-color: var(--accent);
+  }
+  button {
+    color: var(--accent-dark);
+    border: 1px solid var(--rule-dark);
+    padding: 0.55rem 0.85rem;
+    font-weight: 600;
+  }
+  button:hover { background: #e2ece8; }
+  .legend, .caption, .timing { color: var(--muted); font-size: 0.84rem; }
+  .legend { justify-content: start; column-gap: 1.3rem; }
+  .legend i {
+    display: inline-block;
+    width: 1.05rem;
+    height: 0.7rem;
+    margin-right: 0.35rem;
+  }
+  .axis { margin-top: 1rem; font: 0.75rem/1.5 var(--mono); }
+  .shift { margin-top: 0.9rem; }
+  .totals h3, .pay { font: 600 1.25rem/1.2 var(--serif); }
+  .minutes { margin-left: auto; }
+  .timeline {
+    position: relative;
+    display: flex;
+    height: 1.05rem;
+    margin: 0.45rem 0;
+    background: #e7e6de;
+  }
+  .timeline::after {
+    position: absolute;
+    inset: -0.22rem auto -0.22rem 50%;
+    content: '';
+    border-left: 2px solid var(--ink);
+  }
+  .absorbed { background: var(--accent); }
+  .overtime { background: repeating-linear-gradient(135deg, #8b3c1a 0 3px, #cd7841 3px 6px); }
+  @media (max-width: 760px) {
+    .comparison { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .control { margin-bottom: 0.45rem; }
+    .axis { font-size: 0.68rem; }
+  }
+</style>
