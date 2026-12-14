@@ -11,6 +11,7 @@ const expectedRoutes = [
   'writing',
   'writing/archive',
   'writing/manufacturing-downtime',
+  'writing/whats-worth-doing',
   'posts',
   'posts/forecasting-increasing-granularity',
   'posts/pairwise-to-batch-sequence-alignment',

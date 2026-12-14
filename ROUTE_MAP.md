@@ -28,7 +28,8 @@ All public routes are generated beneath the GitHub Pages base path `/foretodata/
 | `/work/independent-scientific-ml-advisory` | Redirect for retired advisory content | Preserved as a `noindex` redirect to `/work` |
 | `/research` | Connected research program | New |
 | `/publications` | Publications grouped by research program | Canonical, preserved |
-| `/writing` | Insights landing page with two interactive pieces and three Substack essays | Canonical |
+| `/writing` | Insights landing page with a featured essay, two interactive pieces, and three Substack essays | Canonical |
+| `/writing/whats-worth-doing` | The Science of What’s Worth Doing | New |
 | `/writing/manufacturing-downtime` | Essay with a synthetic overtime example | New |
 | `/field-notes/private-intelligence-network` | Interactive Private Intelligence Network field note with downloadable PDF | New permanent field-note route |
 | `/writing/archive` | Three earlier technical notes | New archive route |

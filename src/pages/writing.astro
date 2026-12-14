@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { featuredInsights, profile } from '../data/site';
+import { featuredInsights, profile, worthDoingEssay } from '../data/site';
 import { sitePath } from '../utils/paths';
 
 const insightHref = (insight: (typeof featuredInsights)[number]) =>
@@ -9,13 +9,13 @@ const insightHref = (insight: (typeof featuredInsights)[number]) =>
 
 <Base
   title="Insights | James Young"
-  description="Essays and interactive examples by James Young on manufacturing productivity, scientific discovery, and the reliability of AI."
+  description="Essays and interactive examples by James Young on choosing worthwhile problems, measuring results, and developing judgment with AI."
 >
   <header class="page-hero">
     <div class="shell">
       <span class="page-path">ForetoData / insights</span>
       <h1>Essays and field notes</h1>
-      <p class="lede">When does a production delay change the cost of a shift? How do you check a number an AI assistant gives you? I write about questions like these and build examples you can try.</p>
+      <p class="lede">I write about how we choose problems in science and industry, what we learn from trying to solve them, and where AI can help.</p>
     </div>
   </header>
   <section class="section" aria-label="Featured essays">
@@ -23,13 +23,13 @@ const insightHref = (insight: (typeof featuredInsights)[number]) =>
       <div class="insight-grid">
         {featuredInsights.map((insight) => (
           <a
-            class:list={['insight-card', { 'insight-local': insight.external === false }]}
+            class:list={['insight-card', { 'insight-local': insight.external === false, 'insight-feature': insight === worthDoingEssay }]}
             href={insightHref(insight)}
             target={insight.newTab || insight.external !== false ? '_blank' : undefined}
             rel={insight.newTab || insight.external !== false ? 'noopener noreferrer' : undefined}
           >
             <div class="insight-card-meta">
-              <span>{insight.published}</span>
+              <span>{insight === worthDoingEssay && 'Featured essay / '}{insight.published}</span>
               <span aria-hidden="true">{insight.newTab || insight.external !== false ? '↗' : '→'}</span>
             </div>
             <h2>{insight.title}</h2>

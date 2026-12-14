@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile } from '../data/site';
+import { profile, worthDoingEssay } from '../data/site';
 import { sitePath } from '../utils/paths';
 ---
 
@@ -26,6 +26,12 @@ import { sitePath } from '../utils/paths';
 
         <h2>What I’m working on</h2>
         <p>I’m particularly interested in how AI can improve industrial productivity, accelerate scientific discovery, and give organizations more control over their own analysis. That includes practical questions about which production delays are worth fixing and how to check an AI-generated answer against the underlying data.</p>
+
+        <h2>Questions I’m exploring</h2>
+        <p>Much of my work has involved optimizing decisions against a defined objective. Increasingly, I’m interested in how we choose those objectives.</p>
+        <p>What makes a problem worth solving? How should we weigh an immediate return against what we might learn, the skills we might develop, or the opportunities we might create?</p>
+        <p>I’m especially curious about whether AI can help people develop judgment. After making a series of decisions with an AI assistant, would someone do better on an unfamiliar problem without it?</p>
+        <p><a href={sitePath(worthDoingEssay.href)}>{worthDoingEssay.title} <span aria-hidden="true">→</span></a></p>
 
         <div class="text-links">
           <a class="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
