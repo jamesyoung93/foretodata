@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import HeroSystemDiagram from '../components/HeroSystemDiagram.astro';
 import SystemsLens from '../components/SystemsLens.jsx';
-import { areas, downtimeNote, privateNetworkNote, profile, publicationPrograms } from '../data/site';
+import { areas, downtimeNote, privateNetworkNote, profile, publicationPrograms, worthDoingEssay } from '../data/site';
 import { sitePath } from '../utils/paths';
 
 const selectedWork = [
@@ -114,8 +114,15 @@ const featuredPublications = publicationPrograms
   <section class="section systems-section" id="systems-lens" aria-labelledby="systems-heading">
     <div class="shell">
       <div class="section-heading">
-        <span class="section-kicker">03 / Method</span>
-        <h2 id="systems-heading">What would change the decision?</h2>
+        <span class="section-kicker">03 / Judgment</span>
+        <div>
+          <h2 id="systems-heading">What’s worth doing next?</h2>
+          <p>A business can optimize spending against the wrong objective. A scientist can spend years on a question that a different experiment might have settled much sooner. A factory can reduce downtime without improving profitability.</p>
+          <p>I’m interested in how intelligent systems can help us spot those differences, explore alternatives, and reconsider our priorities as circumstances change.</p>
+          <div class="text-links">
+            <a class="text-link" href={sitePath(worthDoingEssay.href)}>{worthDoingEssay.title} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
       <SystemsLens client:visible />
     </div>

@@ -293,6 +293,15 @@ export type Insight = {
   action?: string;
 };
 
+export const worthDoingEssay = {
+  title: 'The Science of What’s Worth Doing',
+  description: 'A factory can cut downtime without saving a dollar. How do we choose the right goal in the first place? And could working with AI help us make better calls on our own?',
+  published: 'December 2026',
+  href: 'writing/whats-worth-doing/',
+  external: false,
+  action: 'Read the essay',
+};
+
 export const downtimeNote = {
   title: 'When Does Manufacturing Downtime Actually Cost Money?',
   description: 'Two changeovers run 45 minutes late. Only one adds overtime. Try changing the schedule to see what a faster changeover would save.',
@@ -313,6 +322,7 @@ export const privateNetworkNote = {
 };
 
 export const featuredInsights: Insight[] = [
+  worthDoingEssay,
   downtimeNote,
   privateNetworkNote,
   {
@@ -339,7 +349,7 @@ export const profile = {
   name: 'James Young',
   descriptor: 'Machine learning for science and industry',
   headline: 'Building intelligent systems for science and industry.',
-  summary: 'I’m James Young, a scientist and applied machine-learning leader. I build software that helps people decide where to invest resources, which problems deserve attention, and how to tell whether a change worked.',
+  summary: 'I’m James Young, a scientist and applied machine-learning leader. I build software that helps people determine what’s worth doing next, what they need to learn first, and whether their decisions actually made a difference.',
   linkedin: 'https://www.linkedin.com/in/jamesyoungsd/',
   scholar: 'https://scholar.google.com/citations?user=EyrW6pEAAAAJ&hl=en',
   substack: 'https://foretodata.substack.com/',
