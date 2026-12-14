@@ -20,7 +20,7 @@ const { study } = Astro.props;
 <Base title={`${study.title} | James Young`} description={study.summary}>
   <header class="page-hero">
     <div class="shell">
-      <span class="page-path">ForetoData / work / {study.slug}</span>
+      <span class="page-path">ForetoData / <a href={sitePath('work/')}>work</a></span>
       <h1>{study.title}</h1>
       <div class="page-intro">
         <span class="section-kicker">{study.domain}</span>
@@ -33,20 +33,20 @@ const { study } = Astro.props;
     <div class="shell case-detail-grid">
       <aside class="case-index" aria-label={`${study.recordType} sections`}>
         <span class="meta-label">Overview</span>
-        <a href="#decision">Decision to improve</a>
-        <a href="#context">What shapes the outcome</a>
+        <a href="#decision">The question</a>
+        <a href="#context">Context</a>
         <a href="#difficulty">Constraints and uncertainty</a>
-        <a href="#approach">How the system works</a>
-        <a href="#outcome">What it enables</a>
-        <a href="#role">What I built</a>
-        {study.evidence && <a href="#evidence">Supporting evidence</a>}
+        <a href="#approach">Approach</a>
+        <a href="#outcome">Results</a>
+        <a href="#role">My role</a>
+        {study.evidence && <a href="#evidence">Source</a>}
       </aside>
       <article class="case-detail">
         <span class="section-kicker">{study.recordType}</span>
-        <h2 id="decision">Decision to improve</h2>
+        <h2 id="decision">The question</h2>
         <p class="lead-paragraph">{study.question}</p>
 
-        <h2 id="context">What shapes the outcome</h2>
+        <h2 id="context">Context</h2>
         <p>{study.context}</p>
 
         <h2 id="difficulty">Constraints and uncertainty</h2>
@@ -54,24 +54,23 @@ const { study } = Astro.props;
           {study.difficulty.map((item) => <li>{item}</li>)}
         </ul>
 
-        <h2 id="approach">How the system works</h2>
+        <h2 id="approach">Approach</h2>
         <ol class="clean-list">
           {study.approach.map((item) => <li>{item}</li>)}
         </ol>
 
-        <h2 id="outcome">What this system enables</h2>
+        <h2 id="outcome">Results</h2>
         <p>{study.outcome}</p>
 
-        <h2 id="role">What I built</h2>
+        <h2 id="role">My role</h2>
         <p>{study.role}</p>
 
         {study.evidence && (
           <div class="evidence-box" id="evidence">
-            <span class="meta-label">Supporting evidence</span>
+            <span class="meta-label">Source</span>
             <p><a href={study.evidence.href} target="_blank" rel="noopener noreferrer">{study.evidence.label} <span aria-hidden="true">↗</span></a></p>
           </div>
         )}
-
 
         <div class="text-links">
           <a class="text-link" href={sitePath('work')}><span aria-hidden="true">←</span> All selected work</a>

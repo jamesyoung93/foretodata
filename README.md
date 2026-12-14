@@ -1,8 +1,6 @@
 # ForetoData
 
-James Young's professional portfolio, organized around one umbrella: “I build decision systems for complex domains.”
-
-The site connects three capabilities—Decision systems · Interactive AI · Scientific machine learning—through one recurring loop: Represent → Simulate → Decide → Learn. Optimization remains a method inside decision systems. Private and governed AI remains a promise within Interactive AI: systems should protect sensitive material, preserve evidence, and keep consequential decisions under human control.
+James Young's professional portfolio features software, scientific research, and field notes across industrial and operational intelligence, scientific discovery, and applied artificial intelligence.
 
 The default experience is a restrained analytical-editorial site. An optional Lab Mode preserves the terminal-inspired character without duplicating the underlying work content.
 
@@ -28,8 +26,9 @@ The build includes `astro check`. The route checker validates generated internal
 
 ## Content and structure
 
-- `src/data/site.ts` — shared case-study, capability, publication, featured-insight, positioning, and profile content
-- `src/components/SystemsLens.jsx` — interactive comparison of the Represent → Simulate → Decide → Learn loop across different applications
+- `src/data/site.ts` — case studies, areas of work, publications, insights, and profile content
+- `src/components/SystemsLens.jsx` — interactive comparison of downtime, protein research, and AI evaluation
+- `src/pages/writing/manufacturing-downtime.astro` and `src/utils/downtime.ts` — interactive essay and synthetic shift cost model
 - `src/content/blog/` — earlier technical notes preserved behind the Insights page
 - `src/pages/` — static Astro routes
 - `src/layouts/Base.astro` — shared navigation, metadata, and mode-aware shell

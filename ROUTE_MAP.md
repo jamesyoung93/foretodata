@@ -17,15 +17,19 @@ All public routes are generated beneath the GitHub Pages base path `/foretodata/
 
 | Route | Purpose | Status |
 | --- | --- | --- |
-| `/` | Scientific-editorial homepage | Canonical |
+| `/` | Software, research, field notes, and interactive examples | Canonical |
 | `/work` | Curated work index | New |
 | `/work/oxic-nitrogen-fixation` | Published functional-discovery case study | New |
 | `/work/rubisco-active-learning` | Protein-language-model and active-learning case study | New |
-| `/work/operational-decision-systems` | Applied-practice record for operational decision systems | New |
+| `/work/operational-decision-systems` | TreeMMM budget allocation case study | Preserved |
+| `/work/governed-interactive-analytics` | Insight Harness case study | Preserved |
+| `/work/private-local-intelligence` | Offline document analysis case study | Preserved |
+| `/work/adaptive-analytics-platform` | AI2Analytics case study | Preserved |
 | `/work/independent-scientific-ml-advisory` | Redirect for retired advisory content | Preserved as a `noindex` redirect to `/work` |
 | `/research` | Connected research program | New |
 | `/publications` | Publications grouped by research program | Canonical, preserved |
-| `/writing` | Insights landing page with one interactive field note and three current Substack essays | Canonical |
+| `/writing` | Insights landing page with two interactive pieces and three Substack essays | Canonical |
+| `/writing/manufacturing-downtime` | Essay with a synthetic overtime example | New |
 | `/field-notes/private-intelligence-network` | Interactive Private Intelligence Network field note with downloadable PDF | New permanent field-note route |
 | `/writing/archive` | Three earlier technical notes | New archive route |
 | `/posts` | Compatibility redirect | Preserved as a `noindex` redirect to Insights at `/writing` |

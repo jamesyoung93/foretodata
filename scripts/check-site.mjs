@@ -10,6 +10,7 @@ const expectedRoutes = [
   'field-notes/private-intelligence-network',
   'writing',
   'writing/archive',
+  'writing/manufacturing-downtime',
   'posts',
   'posts/forecasting-increasing-granularity',
   'posts/pairwise-to-batch-sequence-alignment',
@@ -62,6 +63,10 @@ for (const file of walk(dist).filter((path) => path.endsWith('.html'))) {
       failures.push(`${file}: missing target for ${url}`);
     }
   }
+}
+
+for (const asset of ['og-science-industry.png', 'field-notes/private-intelligence-network/private-intelligence-network.pdf']) {
+  if (!existsSync(join(dist, asset))) failures.push(`missing asset: ${asset}`);
 }
 
 for (const route of expectedRoutes) {

@@ -2,37 +2,37 @@ import { useState } from 'react';
 
 const systems = [
   {
-    id: 'decision',
-    label: 'Decision systems',
-    question: 'How should limited resources be allocated to produce the best result?',
-    outcome: 'More impact from the resources available',
-    levers: ['where the budget goes', 'timing', 'channel mix', 'capacity'],
-    context: ['starting conditions', 'market changes', 'access', 'past performance'],
-    constraints: ['total budget', 'coverage requirements', 'policy', 'available capacity'],
-    engine: 'Estimate likely outcomes, compare scenarios, and choose the best feasible allocation',
-    decision: 'An allocation plan, expected result, and way to measure what happens',
-  },
-  {
-    id: 'intelligence',
-    label: 'Interactive AI',
-    question: 'How can someone answer a complex question or complete a task without losing privacy, control, or source evidence?',
-    outcome: 'A useful answer or completed task that can be checked',
-    levers: ['model', 'information sources', 'tool access', 'interface'],
-    context: ['source data', 'privacy needs', 'device limits', 'user goal'],
-    constraints: ['approved actions', 'response time', 'evidence requirements', 'human approval'],
-    engine: 'Understand the request, use approved local or governed tools, and verify the result',
-    decision: 'A supported answer or action with its sources and limits made clear',
+    id: 'downtime',
+    label: 'Downtime',
+    question: 'Would a faster changeover cut Friday’s overtime bill?',
+    outcome: 'The same orders ship on time with fewer paid hours.',
+    levers: ['changeover time', 'production schedule'],
+    context: ['crew size', 'overtime rate', 'remaining orders'],
+    constraints: ['shift end', 'shipping deadline'],
+    engine: 'Move the finish time 15 minutes earlier. How many of those minutes were paid at overtime rates?',
+    decision: 'In the example, cutting 15 minutes saves $63 on Friday and $0 on Monday.',
   },
   {
     id: 'science',
-    label: 'Scientific machine learning',
-    question: 'Which candidate or experiment is most likely to produce useful new evidence?',
-    outcome: 'A more informative experiment and faster learning',
-    levers: ['candidate', 'variant', 'condition', 'experiment design'],
-    context: ['sequence', 'structure', 'biological evidence', 'past experiments'],
-    constraints: ['experiment capacity', 'cost', 'uncertainty', 'biological plausibility'],
-    engine: 'Bring the evidence together, compare candidates, and prioritize the most useful test',
-    decision: 'The next experiment, why it is worth running, and what remains uncertain',
+    label: 'Protein research',
+    question: 'Which experiment could change our understanding of a protein?',
+    outcome: 'A measurement that helps narrow the search.',
+    levers: ['choice of experiment', 'size of the study'],
+    context: ['previous measurements', 'model uncertainty'],
+    constraints: ['lab time', 'cost per measurement'],
+    engine: 'Consider both the predicted result and how much a new measurement could change the model.',
+    decision: 'Compare the most promising prediction with a more uncertain one that could reveal a blind spot.',
+  },
+  {
+    id: 'intelligence',
+    label: 'AI evaluation',
+    question: 'Can I reproduce the number in an AI-generated report?',
+    outcome: 'Another analyst can get the same answer from the same records.',
+    levers: ['metric definition', 'comparison period'],
+    context: ['source records', 'data version'],
+    constraints: ['access permissions', 'available history'],
+    engine: 'Run the calculation against a known example and check the definition and filters the assistant used.',
+    decision: 'Show the calculation with its sources. If the necessary records are missing, explain the gap.',
   },
 ];
 
@@ -55,8 +55,8 @@ export default function SystemsLens() {
     <div className="systems-lens">
       <div className="lens-toolbar">
         <div>
-          <span className="meta-label">See the method in different domains</span>
-          <p>Choose a domain. The details change, but the four-step decision loop stays the same.</p>
+          <span className="meta-label">Compare examples</span>
+          <p>Choose a question to see which assumptions matter.</p>
         </div>
         <div className="lens-switcher" aria-label="Choose an area to examine">
           {systems.map((item) => (
@@ -74,7 +74,7 @@ export default function SystemsLens() {
 
       <div className="lens-panel" key={system.id}>
         <div className="lens-question">
-          <span className="meta-label">Decision to improve</span>
+          <span className="meta-label">Question</span>
           <strong>{system.question}</strong>
         </div>
 
@@ -96,22 +96,11 @@ export default function SystemsLens() {
           </article>
 
           <article className="lens-decision">
-            <span className="meta-label">Recommended next step</span>
+            <span className="meta-label">What follows</span>
             <strong>{system.decision}</strong>
           </article>
         </div>
-
-        <div className="lens-cycle" aria-label="Represent, simulate, decide, and learn">
-          {['Represent', 'Simulate', 'Decide', 'Learn'].map((stage, index) => (
-            <span key={stage}>
-              <b>0{index + 1}</b>
-              {stage}
-            </span>
-          ))}
-        </div>
       </div>
-
-      <p className="lens-caption">The method is consistent; each implementation is built around the data, constraints, and authority of the people making the decision.</p>
     </div>
   );
 }

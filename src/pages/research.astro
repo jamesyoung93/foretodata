@@ -6,45 +6,35 @@ import { sitePath } from '../utils/paths';
 
 <Base
   title="Research | James Young"
-  description="James Young uses scientific machine learning to represent biological evidence, compare candidates, decide which experiments to run, and learn from each result."
+  description="James Young’s research on nitrogen fixation, protein modeling, and the use of machine learning to prioritize experiments."
 >
   <header class="page-hero">
     <div class="shell">
       <span class="page-path">ForetoData / research</span>
-      <h1>Choosing better experiments in complex biological systems.</h1>
-      <div class="page-intro">
-        <span class="section-kicker">Represent → Simulate → Decide → Learn</span>
-        <p>Biological discovery often means making expensive experimental choices with incomplete evidence. I use scientific machine learning to represent what is known, compare possible experiments, and decide which next test is most likely to improve understanding.</p>
-      </div>
+      <h1>Machine learning for biological discovery</h1>
+      <p class="lede">When a lab has room for only a few experiments, what makes a gene or a protein variant worth testing?</p>
     </div>
   </header>
 
   <section class="section">
     <div class="shell research-grid">
       <article class="editorial">
-        <p class="lead-paragraph">The goal is not simply to rank biological candidates. It is to build a decision system that connects computational evidence to a sequence of experiments that steadily reduces uncertainty and improves the next choice.</p>
+        <h2>The oxygen puzzle</h2>
+        <p>Cyanobacteria produce oxygen during photosynthesis. Some also fix nitrogen, a process that depends on an enzyme that oxygen can damage. How do these organisms manage both?</p>
+        <p>My work on oxygen-tolerant nitrogen fixation draws on molecular measurements and comparisons across genomes. The result is a set of candidate genes, each with a record of the evidence behind it. Finding out what those genes do still requires experiments.</p>
+        <a class="text-link" href={sitePath('work/oxic-nitrogen-fixation/')}>Read the gene prioritization case study <span aria-hidden="true">→</span></a>
 
-        <h2>Represent the biological system</h2>
-        <p>Nitrogen fixation is an unusually clear test of this approach. Nitrogenase is oxygen-sensitive, while cyanobacteria produce oxygen through photosynthesis. Understanding how some organisms coordinate those processes requires functional discovery across genes, regulatory context, environmental condition, and phenotype.</p>
-        <p>I represent the biological function, the conditions in which it matters, the available measurements, and the gaps that experiments must resolve. Oxygen-tolerant nitrogen fixation is the flagship application, but the same structure applies wherever biological function is undercharacterized and testing capacity is limited.</p>
-
-        <h2>Simulate and compare possibilities</h2>
-        <p>No single data source settles the question. Scientific machine learning combines comparative genomics, condition-specific transcriptomics and proteomics, protein-language-model representations, and other biological evidence to estimate what different candidate choices could reveal while keeping the origin and limits of each signal visible.</p>
-
-        <h2>Decide what to test next</h2>
-        <p>The practical output is a smaller, defensible set of candidates and a clear reason to test each one. Optimization helps balance predicted value, uncertainty, experimental cost, and the information a result could add—not just select the highest model score.</p>
-
-        <h2>Learn from every result</h2>
-        <p>Experimental evidence updates the model of the system and changes what should be tested next. Active learning turns that feedback into a continuing cycle, whether the question involves gene function, regulatory context, or protein properties and engineering.</p>
+        <h2>Learning from a limited set of measurements</h2>
+        <p>In my research on Rubisco, a protein involved in photosynthesis, I looked at how to choose among more variants than a lab could reasonably test. A variant with a high predicted score is one option. Another might tell us more about where the model is wrong.</p>
+        <p>That tradeoff is what interests me about active learning. The value of an experiment can depend on how much it changes what we want to test next.</p>
 
         <div class="text-links">
-          <a class="text-link" href={sitePath('publications')}>Publications <span aria-hidden="true">→</span></a>
-          <a class="text-link" href={sitePath('work/oxic-nitrogen-fixation')}>Flagship case study <span aria-hidden="true">→</span></a>
+          <a class="text-link" href={sitePath('work/rubisco-active-learning/')}>Read the Rubisco case study <span aria-hidden="true">→</span></a>
+          <a class="text-link" href={sitePath('publications/')}>Publications <span aria-hidden="true">→</span></a>
         </div>
       </article>
       <div>
         <DiscoveryDiagram />
-        <p class="status-note">Computational rankings support experimental prioritization. Experimental evidence remains the standard for biological validation.</p>
       </div>
     </div>
   </section>

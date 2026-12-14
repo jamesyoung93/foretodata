@@ -9,16 +9,13 @@ const insightHref = (insight: (typeof featuredInsights)[number]) =>
 
 <Base
   title="Insights | James Young"
-  description="Essays by James Young on turning complex evidence into better decisions, systems, and measurable outcomes."
+  description="Essays and interactive examples by James Young on manufacturing productivity, scientific discovery, and the reliability of AI."
 >
   <header class="page-hero">
     <div class="shell">
       <span class="page-path">ForetoData / insights</span>
-      <h1>Ideas for turning complex evidence into better decisions.</h1>
-      <div class="page-intro">
-        <span class="section-kicker">Represent → Simulate → Decide → Learn</span>
-        <p>Essays about representing what shapes an outcome, simulating possible actions, building reliable interactive AI, and learning from measurable results.</p>
-      </div>
+      <h1>Essays and field notes</h1>
+      <p class="lede">When does a production delay change the cost of a shift? How do you check a number an AI assistant gives you? I write about questions like these and build examples you can try.</p>
     </div>
   </header>
   <section class="section" aria-label="Featured essays">
@@ -26,7 +23,7 @@ const insightHref = (insight: (typeof featuredInsights)[number]) =>
       <div class="insight-grid">
         {featuredInsights.map((insight) => (
           <a
-            class="insight-card"
+            class:list={['insight-card', { 'insight-local': insight.external === false }]}
             href={insightHref(insight)}
             target={insight.newTab || insight.external !== false ? '_blank' : undefined}
             rel={insight.newTab || insight.external !== false ? 'noopener noreferrer' : undefined}
@@ -47,10 +44,10 @@ const insightHref = (insight: (typeof featuredInsights)[number]) =>
 
       <div class="insight-actions">
         <a class="text-link" href={profile.substackArchive} target="_blank" rel="noopener noreferrer">
-          Read all essays and subscribe on Substack <span aria-hidden="true">↗</span>
+          More essays on Substack <span aria-hidden="true">↗</span>
         </a>
         <a class="archive-link" href={sitePath('writing/archive')}>
-          Earlier applied analyses, 2022–2025 <span aria-hidden="true">→</span>
+          Analysis archive, 2022–2025 <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
