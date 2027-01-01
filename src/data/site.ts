@@ -293,15 +293,6 @@ export type Insight = {
   action?: string;
 };
 
-export const worthDoingEssay = {
-  title: 'The Science of What’s Worth Doing',
-  description: 'A factory can cut downtime without saving a dollar. How do we choose the right goal in the first place? And could working with AI help us make better calls on our own?',
-  published: 'December 2026',
-  href: 'writing/whats-worth-doing/',
-  external: false,
-  action: 'Read the essay',
-};
-
 export const downtimeNote = {
   title: 'When Does Manufacturing Downtime Actually Cost Money?',
   description: 'Two changeovers run 45 minutes late. Only one adds overtime. Try changing the schedule to see what a faster changeover would save.',
@@ -322,7 +313,6 @@ export const privateNetworkNote = {
 };
 
 export const featuredInsights: Insight[] = [
-  worthDoingEssay,
   downtimeNote,
   privateNetworkNote,
   {
